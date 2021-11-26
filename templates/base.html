@@ -13,13 +13,32 @@
 
 <body>
     <header id='header'>
-        <img src="https://static.poder360.com.br/2021/01/WhatsApp-Image-2021-01-18-at-09.16.30.jpeg" alt="logo">
-        <h1><a href="{% url 'homepage' %}">Vacinei</a></h1>
-        <nav>
-            <button class="btn home"><a href="{% url 'homepage' %}">Home</a></button>
-            <button class="btn agendamentos"><a href="{% url 'agendamentos:index_agenda' %}">Agendamentos</a></button>
-            <button class="btn sobre"><a href="{% url 'about' %}">Sobre</a></button>
-        </nav>
+        <div id='header-title'>
+            <img src="https://static.poder360.com.br/2021/01/WhatsApp-Image-2021-01-18-at-09.16.30.jpeg" alt="logo">
+            <h1 id='title'><a href="{% url 'homepage' %}">Vacinei</a></h1>
+        </div>
+
+        <input type="checkbox" id="ham-menu">
+        <label for="ham-menu">
+            <div class="hide-des">
+                <span class="menu-line"></span>
+                <span class="menu-line"></span>
+                <span class="menu-line"></span>
+                <span class="menu-line"></span>
+                <span class="menu-line"></span>
+                <span class="menu-line"></span>
+            </div>
+        </label>
+    
+        <div class="full-page-green"></div>
+        <div class="ham-menu">
+            <ul class="centre-text bold-text">
+                <li><a href="{% url 'homepage' %}">Home</a></li>
+                <li><a href="{% url 'agendamentos:index_agenda' %}">Agendamentos</a></li>
+                <li><a href="#postos">Postos</a></li>
+                <li><a href="{% url 'about' %}">Sobre</a></li>
+            </ul>
+        </div>
     </header>
 
     <main id="conteiner-principal">
