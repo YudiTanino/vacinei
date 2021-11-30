@@ -1,3 +1,8 @@
 from django.contrib import admin
 
-# Register your models here.
+from .models import *
+# register your models here.
+admin.site.register(Paciente)
+admin.site.register(Agendamento)
+admin.site.register(Vacinas)
+admin.site.register(PostosDeVacinacao)
