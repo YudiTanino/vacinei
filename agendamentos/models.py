@@ -1,7 +1,15 @@
 from django.db import models
 from django.conf import settings
+from .lista_horarios import HORARIOS
 
 class Paciente(models.Model):
+
+    SEXO_CHOICES = (
+            ("F", "Feminino"),
+            ("M", "Masculino"),
+            ("N", "Nenhuma das opções")
+        )
+
     usuario_id = models.OneToOneField(
         settings.AUTH_USER_MODEL,
         on_delete=models.CASCADE,
@@ -9,14 +17,16 @@ class Paciente(models.Model):
     )
     nome = models.CharField(max_length=255)
     data_de_nascimento = models.DateField()
-    sexo = models.IntegerField()
+    sexo = models.CharField(max_length=1, choices=SEXO_CHOICES)
     cpf = models.CharField(max_length=11)
 
     def __str__(self):
         return f'{self.nome} - cpf {self.cpf}'
 
 class Agendamento(models.Model):
-    horario = models.DateTimeField()
+
+    dia = models.DateField()
+    timeslot = models.IntegerField(choices=HORARIOS)
     paciente_id = models.ForeignKey(
         'Paciente',
         on_delete=models.CASCADE,
@@ -43,31 +53,64 @@ class Vacinas(models.Model):
         return f'{self.nome}'
 
 class Estoque(models.Model):
-    pass
+    quantidade = models.IntegerField()
+    vacinas_id = models.ForeignKey(
+        'Vacinas',
+        on_delete=models.CASCADE,
+    )
+    postos_de_vacinacao_id = models.ForeignKey(
+        'PostosDeVacinacao',
+        on_delete=models.CASCADE,
+    )
+
+    def __str__(self):
+        return f'{self.postos_de_vacinacao_id}: {self.quantidade} de {self.vacinas_id}'
+
 
 class PostosDeVacinacao(models.Model):
     nome = models.CharField(max_length=255)
     endereco = models.CharField(max_length=255)
-    horario_de_funcionamento = models.CharField(max_length=255)
-    capacidade_de_pessoas = models.IntegerField()
 
     def __str__(self):
         return f'{self.nome}'
 
 class Vacinei(models.Model):
-    pass
+    
+    agendamento_id = models.ForeignKey(
+        'Agendamento',
+        on_delete = models.CASCADE,
+    )
+    aplicador_id = models.ForeignKey(
+        'Aplicador',
+        on_delete = models.CASCADE,
+    )
+
+    def __str__(self):
+        return f'Vacinei {self.id}: {self.agendamento_id.paciente_id.nome} virou crocodilo por {self.aplicador_id.nome}\n'
+
 
 class Aplicador(models.Model):
-    pass
+    
+    SEXO_CHOICES = (
+        ("M", "Masculino"),
+        ("F", "Feminino"),
+        ("N", "Nenhuma das opções")
+    )
 
+    usuario_id = models.OneToOneField(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        primary_key=True
+    )
+    nome = models.CharField(max_length=255)
+    data_de_nascimento = models.DateField()
+    sexo = models.CharField(max_length=1, choices=SEXO_CHOICES)
+    cpf = models.CharField(max_length=11)
+    crm = models.CharField(max_length=8) #contando o traco (12345-XX)
+    postos_de_vacinacao_id = models.ForeignKey(
+        'PostosDeVacinacao',
+        on_delete=models.CASCADE,
+    )
 
-# class Agendamento(models.Model):
-#     name = models.CharField(max_length=255)
-#     ingredients = models.TextField(max_length=2047)
-#     preparation = models.TextField(max_length=2047)
-#     poster_url = models.URLField(max_length=200, null=True)
-#     date = models.DateTimeField(auto_now_add=True)
-#     last_edit = models.DateTimeField(auto_now=True)
-
-#     def __str__(self):
-#         return f'{self.name}'
+    def __str__(self):
+        return f'{self.nome} - crm {self.cpf}'
