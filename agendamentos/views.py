@@ -1,7 +1,7 @@
 from django.views import generic
 from django.urls import reverse
 from django.shortcuts import render
-from .models import Agendamento
+from .models import Agendamento, Vacinei
 from .forms import *
 
 def index_agenda(request):
@@ -19,8 +19,6 @@ class AgendamentoCreateView(generic.CreateView):
 class AgendamentoListView(generic.ListView):
     model = Agendamento
     template_name = 'agendamentos/list.html'
-    form_class = AgendamentoForm
-
 
 class AgendamentoDeleteView(generic.DeleteView):
     model = Agendamento
@@ -28,3 +26,7 @@ class AgendamentoDeleteView(generic.DeleteView):
 
     def get_success_url(self):
         return reverse('agendamentos:list_agenda')
+
+class VacineiListView(generic.ListView):
+    model = Vacinei
+    template_name = 'vacinei_list.html'
