@@ -12,6 +12,12 @@ class AgendamentoCreateView(generic.CreateView):
     model = Agendamento
     template_name = 'agendamentos/create.html'
     form_class = AgendamentoForm
-    
+
     def get_success_url(self):
         return reverse('agendamentos:index_agenda',) # args=(self.object.id, ))
+
+class AgendamentoListView(generic.ListView):
+    model = Agendamento
+    template_name = 'agendamentos/list.html'
+    form_class = AgendamentoForm
+    

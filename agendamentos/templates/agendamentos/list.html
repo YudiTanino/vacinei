@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Agendamentos</h2>
+
+<div id="agendamentos-list">
+    {% for agendamento in object_list %}
+    <div id="agendamento">
+        <pre><p><strong>Vacina</strong>:   {{ agendamento.vacinas_id }}</p></pre>
+        <pre><p><strong>Paciente</strong>: {{ agendamento.paciente_id.nome }}</p></pre>
+        <pre><p><strong>CPF</strong>:      {{ agendamento.paciente_id.cpf }}</p></pre>
+        <pre><p><strong>Horário</strong>:  {{ agendamento.get_timeslot_display }}</p></pre>
+        <pre><p><strong>Local</strong>:    {{ agendamento.postos_de_vacinacao_id }}</p></pre>
+        <pre><p>          {{ agendamento.postos_de_vacinacao_id.endereco }}</p></pre>
+    </div>
+    {% endfor %}
+</div>
+
+{% endblock content %}

@@ -5,5 +5,6 @@ from . import views
 app_name = 'agendamentos'
 urlpatterns = [
     path('', views.index_agenda, name='index_agenda'),
-    path('create/', views.AgendamentoCreateView.as_view(), name='create_agenda')
+    path('create/', views.AgendamentoCreateView.as_view(), name='create_agenda'),
+    path('list/', views.AgendamentoListView.as_view(), name='list_agenda'),
 ]
