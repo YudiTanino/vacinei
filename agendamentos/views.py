@@ -20,4 +20,11 @@ class AgendamentoListView(generic.ListView):
     model = Agendamento
     template_name = 'agendamentos/list.html'
     form_class = AgendamentoForm
-    
+
+
+class AgendamentoDeleteView(generic.DeleteView):
+    model = Agendamento
+    template_name = 'agendamentos/delete.html'
+
+    def get_success_url(self):
+        return reverse('agendamentos:list_agenda')
