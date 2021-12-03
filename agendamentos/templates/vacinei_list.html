@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Agendamentos</h2>
+
+<div id="agendamentos-list">
+    {% for vacinei in object_list %}
+    <div id="agendamento">
+        {{ vacinei }}
+    </div>
+    {% endfor %}
+</div>
+
+{% endblock content %}
