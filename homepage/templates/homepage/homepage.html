@@ -7,12 +7,20 @@
     <h1>Bem vindo ao Vacinei!</h1>
     Aqui voce poderá fazer agendar o seu horário de vacinação. Consulte os postos e vacinas disponíveis, ou faça login para realizar o seu agendamento.
 
+    {% if request.user.is_authenticated %}
+    <div class="home-menu">
+        <ul>
+            <button class="btn login"><a href="{% url 'agendamentos:index_agenda' %}">Ir para a página de agendamentos</a></li></button>
+        </ul>
+    </div>
+    {% else %}
     <div class="home-menu">
         <ul>
             <button class="btn login"><a href="{% url 'login' %}">Fazer Login</a></li></button>
-            <button class="btn cadastro"><a href="{% url 'cadastro' %}">Cadastro</a></li></button>
+            <button class="btn cadastro"><a href="{% url 'accounts:signup' %}">Cadastro</a></li></button>
         </ul>
     </div>
+    {% endif %}
 
 </section>
 

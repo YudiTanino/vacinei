@@ -90,7 +90,6 @@ class Vacinei(models.Model):
 
 
 class Aplicador(models.Model):
-    
     SEXO_CHOICES = (
         ("M", "Masculino"),
         ("F", "Feminino"),
