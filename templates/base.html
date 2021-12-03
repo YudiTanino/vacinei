@@ -14,7 +14,7 @@
 <body>
     <header id='header'>
         <div id='header-title'>
-            <img src="https://static.poder360.com.br/2021/01/WhatsApp-Image-2021-01-18-at-09.16.30.jpeg" alt="logo">
+            <a href="{% url 'homepage' %}"><img src="https://static.poder360.com.br/2021/01/WhatsApp-Image-2021-01-18-at-09.16.30.jpeg" alt="logo"></a>
             <h1 id='title'><a href="{% url 'homepage' %}">Vacinei</a></h1>
         </div>
 
@@ -37,6 +37,12 @@
                 <li><a href="{% url 'agendamentos:index_agenda' %}">Agendamentos</a></li>
                 <li><a href="#postos">Postos</a></li>
                 <li><a href="{% url 'about' %}">Sobre</a></li>
+                {% if user.is_authenticated %}
+                    <li> Logado com {{ user.username }} </li>
+                    <li><a href="{% url 'logout' %}">Log out</a></li>
+                {% else %}
+                    <li><a href="{% url 'login' %}">Log in</a></li>
+                {% endif %}
             </ul>
         </div>
     </header>
