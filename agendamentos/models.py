@@ -26,10 +26,11 @@ class Paciente(models.Model):
 class Agendamento(models.Model):
 
     dia = models.DateField()
-    timeslot = models.IntegerField(choices=HORARIOS)
+    timeslot = models.IntegerField(choices=HORARIOS, default=0)
     paciente_id = models.ForeignKey(
         'Paciente',
         on_delete=models.CASCADE,
+        default=1
     )
     vacinas_id = models.ForeignKey(
         'Vacinas',
@@ -42,6 +43,8 @@ class Agendamento(models.Model):
 
     def __str__(self):
         return f'{self.paciente_id}: vacina {self.vacinas_id}, posto {self.postos_de_vacinacao_id}'
+
+Agendamento.objects.order_by('-timeslot')
 
 class Vacinas(models.Model):
     nome = models.CharField(max_length=255)
