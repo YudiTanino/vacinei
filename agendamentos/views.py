@@ -1,7 +1,8 @@
+from django.http import HttpResponseRedirect
 from django.views import generic
 from django.urls import reverse
-from django.shortcuts import render
-from django.http import HttpResponseRedirect
+from .lista_horarios import HORARIOS
+from django.shortcuts import get_object_or_404, render
 from .models import *
 from .forms import *
 from django.contrib.auth import authenticate
@@ -20,14 +21,31 @@ def index_agenda(request):
     context = {}    
     return render(request, 'agendamentos/index_agenda.html', context)
 
-# class AgendamentoCreateView(generic.CreateView):
-#     model = Agendamento
-#     template_name = 'agendamentos/create.html'
-#     form_class = AgendamentoForm
 
-#     def get_success_url(self):
-#         return reverse('agendamentos:index_agenda',) # args=(self.object.id, ))
+def AgendamentoSelectTimeslotView(request, pk):
+    timeslot = HORARIOS.copy()
 
+    agendamento = get_object_or_404(Agendamento, id=pk)
+    dia = agendamento.dia
+    agendamentos_do_dia = Agendamento.objects.filter(
+        dia=dia,
+        postos_de_vacinacao_id=agendamento.postos_de_vacinacao_id
+        ).order_by('timeslot')
+
+    for i in range(len(agendamentos_do_dia)-1):
+        print(agendamentos_do_dia[i+1].timeslot)
+        timeslot.pop(int(agendamentos_do_dia[i+1].timeslot)-i-1)
+        
+    if request.method == 'POST':
+        horario = request.POST['timeslot']
+        agendamento.timeslot = int(horario)
+        agendamento.save()
+        return HttpResponseRedirect(reverse('agendamentos:index_agenda'))
+    return render(request, 'agendamentos/select_timeslot.html', context={'pk': pk, 'horarios': timeslot})
+
+
+
+<<<<<<< HEAD
 def AgendamentoCreateView(request):
     args = {}
 

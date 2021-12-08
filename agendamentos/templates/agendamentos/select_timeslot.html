@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Selecionar horário do agendamento</h2>
+<form method="POST" action="{% url 'agendamentos:select_timeslot_agenda' pk%}">
+    {% csrf_token %}
+    <label for="timeslot">Horário: </label>
+    <select type="choices" name="timeslot">
+        {% for h in horarios %}
+        <option value="{{ h.0 }}">{{ h.1 }}</option>
+        {% endfor %}
+    </select>
+    <br>
+    <button class="btn create" type="submit">Selecionar horário</button>
+</form>
+
+{% endblock content %}
