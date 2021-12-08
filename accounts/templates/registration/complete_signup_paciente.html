@@ -10,7 +10,7 @@ Completar cadastro
 <form method="post">
     {% csrf_token %}
     {{ form.as_p }}
-    <button type="submit">Criar</button>
+    <button class="btn create">Criar</button>
 </form>
 
 {% endblock content %}
