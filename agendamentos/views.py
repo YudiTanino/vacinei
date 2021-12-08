@@ -21,7 +21,7 @@ class AgendamentoCreateView(generic.CreateView):
 class VacineiCreateView(generic.CreateView):
     model = Vacinei
     template_name = 'agendamentos/vacinei_create.html'
-    fields = ['agendamento', 'aplicador']
+    fields = ['agendamento_id', 'aplicador_id']
     
     def get_success_url(self):
         return reverse('agendamentos:index_agenda',)

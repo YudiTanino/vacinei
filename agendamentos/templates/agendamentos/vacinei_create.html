@@ -7,7 +7,7 @@ Confirmar vacinação
 {% block content %}
 <h2>Confirmar vacinação</h2>
 
-<form action="{% url 'agendamentos:create-list' %}" method="post">
+<form action="{% url 'agendamentos:create_vacinei' %}" method="post">
     {% csrf_token %}
     {{ form.as_p }}
     <button type="submit">Confirmar</button>
