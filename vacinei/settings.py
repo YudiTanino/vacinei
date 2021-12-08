@@ -42,6 +42,7 @@ INSTALLED_APPS = [
     'agendamentos.apps.AgendamentosConfig',
     'homepage.apps.HomepageConfig',
     'accounts.apps.AccountsConfig',
+    'api.apps.ApiConfig',
     "corsheaders",
 ]
 
