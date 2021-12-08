@@ -51,15 +51,15 @@ def AgendamentoCreateView(request):
         form = AgendamentoForm(request.POST, instance=request.user)
         if form.is_valid():
             dia = form.cleaned_data['dia']
-            timeslot = form.cleaned_data['timeslot']
+            #timeslot = form.cleaned_data['timeslot']
             print(request.user.id)
             paciente = Paciente(usuario_id=request.user)
             print(paciente)
             vacina = form.cleaned_data['vacinas_id']
             pvi = form.cleaned_data['postos_de_vacinacao_id']
-            agenda = Agendamento(dia=dia, timeslot=timeslot, paciente_id=paciente, vacinas_id=vacina, postos_de_vacinacao_id=pvi)
+            agenda = Agendamento(dia=dia, paciente_id=paciente, vacinas_id=vacina, postos_de_vacinacao_id=pvi)
             agenda.save()
-            return HttpResponseRedirect(reverse('agendamentos:list_agenda'))
+            return HttpResponseRedirect(reverse('agendamentos:select_timeslot_agenda', args=(agenda.id,) ))
     else:
         form = AgendamentoForm()
 
