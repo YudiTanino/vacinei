@@ -20,7 +20,6 @@ def index_agenda(request):
     context = {}    
     return render(request, 'agendamentos/index_agenda.html', context)
 
-
 # class AgendamentoCreateView(generic.CreateView):
 #     model = Agendamento
 #     template_name = 'agendamentos/create.html'
