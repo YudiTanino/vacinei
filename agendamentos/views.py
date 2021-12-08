@@ -44,8 +44,6 @@ def AgendamentoSelectTimeslotView(request, pk):
     return render(request, 'agendamentos/select_timeslot.html', context={'pk': pk, 'horarios': timeslot})
 
 
-
-<<<<<<< HEAD
 def AgendamentoCreateView(request):
     args = {}
 
