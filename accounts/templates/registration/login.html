@@ -17,8 +17,9 @@ Login
 <form method="post" action="{% url 'login' %}">
 {% csrf_token %}
 {{ form.as_p}}
-<button type="submit" value="login">Entrar</button>
+<button class="btn entrar" type="submit" value="login">Entrar</button>
 <input type="hidden" name="next" value="{{ next }}">
 </form>
-<p>Não possui usuário? <a href="{% url 'signup' %}">Cadastre-se</a></p>
+<h2>Não possui um usuário ainda?</h2> 
+<button class="btn entrar" type="submit" value="login"><a href="{% url 'accounts:signup' %}">Cadastre-se</a></p></button>
 {% endblock %}

@@ -7,6 +7,9 @@ Criar Usuário
 <form method="post">
 {% csrf_token %}
 {{ form.as_p }}
-<button type="submit">Criar</button>
+<button class="btn entrar" type="submit">Criar</button>
 </form>
+
+<h2>Já possui um usuário?</h2> 
+<button class="btn login" type="submit" value="login"><a href="{% url 'login' %}">Fazer Login</a></p></button>
 {% endblock content %}
