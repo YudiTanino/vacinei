@@ -57,7 +57,8 @@ body {
   
   header img {
     display: flex;
-    max-height:50mm;
+    max-height:40mm;
+    padding: 5mm;
     width: auto;
     height: auto;
   }
