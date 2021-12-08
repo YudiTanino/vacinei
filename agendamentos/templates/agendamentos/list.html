@@ -5,6 +5,7 @@
 
 <div id="agendamentos-list">
     {% for agendamento in object_list %}
+    {% if agendamento.paciente_id.usuario_id == request.user %} 
     <div id="agendamento">
         <pre><p><strong>Vacina</strong>:   {{ agendamento.vacinas_id }}</p></pre>
         <pre><p><strong>Paciente</strong>: {{ agendamento.paciente_id.nome }}</p></pre>
@@ -14,6 +15,7 @@
         <pre><p>          {{ agendamento.postos_de_vacinacao_id.endereco }}</p></pre>
         <button class="btn delete"><a href="{% url 'agendamentos:delete_agenda' agendamento.id %}">Cancelar agendamento</a></button>
     </div>
+    {% endif %}
     {% endfor %}
 </div>
 

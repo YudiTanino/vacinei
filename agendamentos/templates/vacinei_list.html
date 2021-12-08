@@ -5,9 +5,11 @@
 
 <div id="agendamentos-list">
     {% for vacinei in object_list %}
+    {% if vacinei.agendamento_id.paciente_id.usuario_id == request.user %} 
     <div id="agendamento">
         {{ vacinei }}
     </div>
+    {% endif %}
     {% endfor %}
 </div>
 
