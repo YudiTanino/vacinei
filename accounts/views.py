@@ -18,10 +18,10 @@ def signup_paciente(request):
         form = UserCreationForm(request.POST)
         if form.is_valid():
             user = form.save()
-            user_group = Group.objects.get(name='paciente')
+            user_group = Group.objects.get(name='pre_paciente')
             user.groups.add(user_group)
 
-            return HttpResponseRedirect('../../')
+            return HttpResponseRedirect('../login')
     else:
         form = UserCreationForm()
     
@@ -36,7 +36,7 @@ def signup_aplicador(request):
             user_group = Group.objects.get(name='aplicador')
             user.groups.add(user_group)
             
-            return HttpResponseRedirect('../../')
+            return HttpResponseRedirect('../login')
     else:
         form = UserCreationForm()
     
@@ -55,6 +55,12 @@ def completa_cadastro_paciente(request):
             cpf = form.cleaned_data['cpf']
             paciente = Paciente(nome=nome, data_de_nascimento=data, sexo=sexo, cpf=cpf, usuario_id=request.user)
             paciente.save()
+            group = Group.objects.get(name='paciente')
+            group.user_set.add(paciente.usuario_id)
+
+            old_group = Group.objects.get(name='pre_paciente')
+            old_group.user_set.remove(paciente.usuario_id)
+
             return HttpResponseRedirect(reverse('accounts:update_completo'))
     else:
         form = CompleteSignupPaciente()

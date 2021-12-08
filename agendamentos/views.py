@@ -4,10 +4,20 @@ from django.shortcuts import render
 from django.http import HttpResponseRedirect
 from .models import *
 from .forms import *
+from django.contrib.auth import authenticate
+from django.contrib.auth.decorators import login_required, user_passes_test
 
 
+def is_paciente(user):
+    return user.groups.filter(name='paciente').exists()
+
+def is_pre_paciente(user):
+    return user.groups.filter(name='pre_paciente').exists()
+
+@login_required
+@user_passes_test(is_paciente, login_url='../accounts/update_paciente')
 def index_agenda(request):
-    context = {}
+    context = {}    
     return render(request, 'agendamentos/index_agenda.html', context)
 
 
