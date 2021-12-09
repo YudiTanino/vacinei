@@ -43,6 +43,7 @@ INSTALLED_APPS = [
     'homepage.apps.HomepageConfig',
     'accounts.apps.AccountsConfig',
     'api.apps.ApiConfig',
+    'rest_framework',
     "corsheaders",
 ]
 
