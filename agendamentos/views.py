@@ -58,9 +58,7 @@ def AgendamentoCreateView(request):
         if form.is_valid():
             dia = form.cleaned_data['dia']
             #timeslot = form.cleaned_data['timeslot']
-            print(request.user.id)
             paciente = Paciente(usuario_id=request.user)
-            print(paciente)
             vacina = form.cleaned_data['vacinas_id']
             pvi = form.cleaned_data['postos_de_vacinacao_id']
             agenda = Agendamento(dia=dia, paciente_id=paciente, vacinas_id=vacina, postos_de_vacinacao_id=pvi)
@@ -131,7 +129,16 @@ class VacineiCreateView(generic.CreateView):
 
 
 def VacineiCreateView3(request, pk):
-    return str(pk)
+    
+    context = {}
+    if request.method == 'POST':
+        aplicador = get_object_or_404(Aplicador, usuario_id=request.user.id)
+        agendamento = get_object_or_404(Agendamento, id=pk)
+        vacinei = Vacinei(agendamento_id=agendamento, aplicador_id = aplicador)
+        vacinei.save()
+        return HttpResponseRedirect(reverse('agendamentos:vacinas_agendadas'))
+
+    return render(request, 'aplicadores/vacinei_create.html', context)
 
 
     # if request.method == 'POST':
