@@ -7,20 +7,22 @@
 
 <div id="agendamentos-list">
     {% for agendamento in object_list %}
-    {% if agendamento.postos_de_vacinacao_id == request.user.aplicador.postos_de_vacinacao_id %}
-    <div id="agendamento">
-        <pre><p><strong>Vacina</strong>:   {{ agendamento.vacinas_id }}</p></pre>
-        <pre><p><strong>Paciente</strong>: {{ agendamento.paciente_id.nome }}</p></pre>
-        <pre><p><strong>CPF</strong>:      {{ agendamento.paciente_id.cpf }}</p></pre>
-        <pre><p><strong>Data</strong>:     {{ agendamento.dia|date:"d/m/Y" }}</p></pre>
-        <pre><p><strong>Horário</strong>:  {{ agendamento.get_timeslot_display }}</p></pre>
-        <pre><p><strong>Local</strong>:    {{ agendamento.postos_de_vacinacao_id }}</p></pre>
-        <pre><p>          {{ agendamento.postos_de_vacinacao_id.endereco }}</p></pre>
-        <button class="btn delete"><a href="{% url 'agendamentos:delete_aplicador' agendamento.id %}">Cancelar agendamento</a></button>
-        <button class="btn delete"><a href="{% url 'agendamentos:create_vacinei' agendamento.id %}">Confirmar aplicação</a></button>
-        
-    </div>
-    {% endif %}
+        {% if agendamento.postos_de_vacinacao_id == request.user.aplicador.postos_de_vacinacao_id %}
+            {% if agendamento.visivel %}
+            <div id="agendamento">
+                <pre><p><strong>Vacina</strong>:   {{ agendamento.vacinas_id }}</p></pre>
+                <pre><p><strong>Paciente</strong>: {{ agendamento.paciente_id.nome }}</p></pre>
+                <pre><p><strong>CPF</strong>:      {{ agendamento.paciente_id.cpf }}</p></pre>
+                <pre><p><strong>Data</strong>:     {{ agendamento.dia|date:"d/m/Y" }}</p></pre>
+                <pre><p><strong>Horário</strong>:  {{ agendamento.get_timeslot_display }}</p></pre>
+                <pre><p><strong>Local</strong>:    {{ agendamento.postos_de_vacinacao_id }}</p></pre>
+                <pre><p>          {{ agendamento.postos_de_vacinacao_id.endereco }}</p></pre>
+                <button class="btn delete"><a href="{% url 'agendamentos:delete_aplicador' agendamento.id %}">Cancelar agendamento</a></button>
+                <button class="btn delete"><a href="{% url 'agendamentos:create_vacinei' agendamento.id %}">Confirmar aplicação</a></button>
+                
+            </div>
+            {% endif %}
+        {% endif %}
     {% endfor %}
 </div>
 

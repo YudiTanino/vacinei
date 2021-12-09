@@ -27,6 +27,7 @@ class Agendamento(models.Model):
 
     dia = models.DateField()
     timeslot = models.IntegerField(choices=HORARIOS, default=0)
+    visivel = models.BooleanField(default=True)
     paciente_id = models.ForeignKey(
         'Paciente',
         on_delete=models.CASCADE,
