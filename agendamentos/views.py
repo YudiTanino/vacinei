@@ -18,6 +18,9 @@ def is_pre_paciente(user):
 def is_aplicador(user):
     return user.groups.filter(name='aplicador').exists()
 
+def is_pre_or_aplicador(user):
+    return user.groups.filter(name='aplicador').exists() or user.groups.filter(name='pre_aplicador').exists()
+
 @login_required
 @user_passes_test(is_paciente, login_url='../accounts/update_paciente')
 def index_agenda(request):
@@ -86,7 +89,8 @@ class VacineiListView(generic.ListView):
     model = Vacinei
     template_name = 'vacinei_list.html'
 
-
+@login_required
+@user_passes_test(is_pre_or_aplicador)
 def homepage_aplicador(request):
     context = {}
     return render(request, 'aplicadores/homepage.html', context)

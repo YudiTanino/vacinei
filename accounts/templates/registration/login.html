@@ -27,10 +27,12 @@ Login
     <h2>Não possui um usuário ainda?</h2>
 
     {% ifequal request.META.HTTP_REFERER|final  'aplicador/' %}
-    <button class="btn entrar" type="submit" value="login"><a href="{% url 'accounts:signup_aplicador' %}">Cadastre-se (Aplicador)</a></p></button>
+        <button class="btn entrar" type="submit" value="login"><a href="{% url 'accounts:signup' %}">Cadastre-se (Paciente)</a></p></button><br>
+        <button class="btn entrar" type="submit" value="login"><a href="{% url 'accounts:signup_aplicador' %}">Cadastre-se (Aplicador)</a></p></button>
 
     {% else %}
-        <button class="btn entrar" type="submit" value="login"><a href="{% url 'accounts:signup' %}">Cadastre-se (Paciente)</a></p></button>
+        <button class="btn entrar" type="submit" value="login"><a href="{% url 'accounts:signup' %}">Cadastre-se (Paciente)</a></p></button><br>
+        <button class="btn entrar" type="submit" value="login"><a href="{% url 'accounts:signup_aplicador' %}">Cadastre-se (Aplicador)</a></p></button>
 
     {% endifequal %}
 {% endblock %}
