@@ -130,17 +130,17 @@ class VacineiCreateView(generic.CreateView):
 
 def VacineiCreateView3(request, pk):
     
-    context = {}
+    agendamento = get_object_or_404(Agendamento, id=pk)
+
     if request.method == 'POST':
         aplicador = get_object_or_404(Aplicador, usuario_id=request.user.id)
-        agendamento = get_object_or_404(Agendamento, id=pk)
         vacinei = Vacinei(agendamento_id=agendamento, aplicador_id = aplicador)
         vacinei.save()
         agendamento.visivel = False
         agendamento.save()
         return HttpResponseRedirect(reverse('agendamentos:vacinas_agendadas'))
 
-    return render(request, 'aplicadores/vacinei_create.html', context)
+    return render(request, 'aplicadores/vacinei_create.html', context={'agendamento':agendamento})
 
 
     # if request.method == 'POST':

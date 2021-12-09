@@ -43,7 +43,7 @@ class Agendamento(models.Model):
     )
 
     def __str__(self):
-        return f'{self.paciente_id}: vacina {self.vacinas_id}, posto {self.postos_de_vacinacao_id}'
+        return f'{self.paciente_id}: vacina {self.vacinas_id}\n, posto {self.postos_de_vacinacao_id}, dia {self.dia} {HORARIOS[self.timeslot - 1][1]}'
 
 Agendamento.objects.order_by('-timeslot')
 
