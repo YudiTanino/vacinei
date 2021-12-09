@@ -141,6 +141,16 @@ class AplicadorDeleteView(generic.DeleteView):
     template_name = 'aplicadores/delete.html'
 
     def get_success_url(self):
+        
+        #evil hack
+        agendamento = get_object_or_404(Agendamento, id=self.kwargs.get('pk'))
+        vacina = agendamento.vacinas_id
+        posto = agendamento.postos_de_vacinacao_id
+        estoque = get_object_or_404(Estoque, postos_de_vacinacao_id = posto, vacinas_id=agendamento.vacinas_id)
+        estoque.quantidade += 1
+        print(estoque)
+        estoque.save()
+
         return reverse('agendamentos:vacinas_agendadas')
 
 
