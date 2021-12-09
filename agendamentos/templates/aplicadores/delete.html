@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Confirmar cancelamento</h2>
+
+<p>Deseja realmente cancelar este agendamento? ({{ object.vacinas_id }} em {{ object.dia|date:"d/m/Y" }} às {{ object.get_timeslot_display }})</p>
+<button class="btn create"><a href="{% url 'agendamentos:vacinas_agendadas' %}">Retornar a agendamentos</a></button>
+<form method="post">
+    {% csrf_token %}
+    <button class="btn delete" type="submit">Cancelar agendamento</button>
+</form>
+
+{% endblock content %}

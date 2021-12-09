@@ -15,6 +15,9 @@ def is_paciente(user):
 def is_pre_paciente(user):
     return user.groups.filter(name='pre_paciente').exists()
 
+def is_aplicador(user):
+    return user.groups.filter(name='aplicador').exists()
+
 @login_required
 @user_passes_test(is_paciente, login_url='../accounts/update_paciente')
 def index_agenda(request):
@@ -66,15 +69,6 @@ def AgendamentoCreateView(request):
     args['form'] = form
     return render(request, 'agendamentos/create.html', args)
 
-class VacineiCreateView(generic.CreateView):
-    model = Vacinei
-    template_name = 'agendamentos/vacinei_create.html'
-    fields = ['agendamento_id', 'aplicador_id']
-    
-    def get_success_url(self):
-        return reverse('agendamentos:index_agenda',)
-
-
 class AgendamentoListView(generic.ListView):
     model = Agendamento
     template_name = 'agendamentos/list.html'
@@ -92,3 +86,36 @@ class VacineiListView(generic.ListView):
     model = Vacinei
     template_name = 'vacinei_list.html'
 
+
+def homepage_aplicador(request):
+    context = {}
+    return render(request, 'aplicadores/homepage.html', context)
+
+
+@login_required
+@user_passes_test(is_aplicador, login_url='../../accounts/update_aplicador')
+def list_aplicador(request):
+    context = {}    
+    return render(request, 'aplicadores/index.html', context)
+
+
+class AplicadorListView(generic.ListView):
+    model = Agendamento
+    template_name = 'aplicadores/list.html'
+
+
+class AplicadorDeleteView(generic.DeleteView):
+    model = Agendamento
+    template_name = 'aplicadores/delete.html'
+
+    def get_success_url(self):
+        return reverse('agendamentos:vacinas_agendadas')
+
+
+class VacineiCreateView(generic.CreateView):
+    model = Vacinei
+    template_name = 'aplicadores/vacinei_create.html'
+    fields = ['agendamento_id', 'aplicador_id']
+    
+    def get_success_url(self):
+        return reverse('agendamentos:index_agenda',)

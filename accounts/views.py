@@ -33,7 +33,7 @@ def signup_aplicador(request):
         form = UserCreationForm(request.POST)
         if form.is_valid():
             user = form.save()
-            user_group = Group.objects.get(name='aplicador')
+            user_group = Group.objects.get(name='pre_aplicador')
             user.groups.add(user_group)
             
             return HttpResponseRedirect('../login')
@@ -82,7 +82,14 @@ def completa_cadastro_aplicador(request):
             pvi = form.cleaned_data['postos_de_vacinacao_id']
             aplicador = Aplicador(nome=nome, data_de_nascimento=data, sexo=sexo, cpf=cpf, crm=crm, postos_de_vacinacao_id=pvi, usuario_id=request.user)
             aplicador.save()
-            return HttpResponseRedirect(reverse('accounts:update_completo'))
+
+            group = Group.objects.get(name='aplicador')
+            group.user_set.add(aplicador.usuario_id)
+
+            old_group = Group.objects.get(name='pre_aplicador')
+            old_group.user_set.remove(aplicador.usuario_id)
+
+            return HttpResponseRedirect(reverse('accounts:update_completo_aplicador'))
     else:
         form = CompleteSignupAplicador()
 
@@ -93,3 +100,7 @@ def completa_cadastro_aplicador(request):
 def cadastro_completo(request):
     context = {}
     return render(request, 'registration/update_completed.html', context)
+
+def cadastro_completo_aplicador(request):
+    context = {}
+    return render(request, 'registration/update_completed_aplicador.html', context)

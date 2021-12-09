@@ -1,5 +1,5 @@
 from django.forms import ModelForm, widgets
-from .models import Agendamento
+from .models import Agendamento, Vacinei
 
 class AgendamentoForm(ModelForm):
     class Meta:
@@ -24,3 +24,9 @@ class AgendamentoForm(ModelForm):
                 }
             ),
         }
+
+class VacineiForm(ModelForm):
+    class Meta:
+        model = Vacinei
+        fields = []
+        labels = {}

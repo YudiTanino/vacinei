@@ -21,7 +21,7 @@ class Paciente(models.Model):
     cpf = models.CharField(max_length=11)
 
     def __str__(self):
-        return f'{self.nome} - cpf {self.cpf}'
+        return f'{self.nome} - CPF {self.cpf}'
 
 class Agendamento(models.Model):
 
@@ -115,4 +115,4 @@ class Aplicador(models.Model):
     )
 
     def __str__(self):
-        return f'{self.nome} - crm {self.cpf}'
+        return f'{self.nome} - CRM {self.crm}'

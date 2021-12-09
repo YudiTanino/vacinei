@@ -36,6 +36,7 @@
                 <li><a href="{% url 'homepage' %}">Home</a></li>
                 <li><a href="{% url 'agendamentos:index_agenda' %}">Agendamentos</a></li>
                 <li><a href="#postos">Postos</a></li>
+                <li><a href="{% url 'agendamentos:homepage_aplicador' %}">Área Restrita</a></li>
                 <li><a href="{% url 'about' %}">Sobre</a></li>
                 {% if user.is_authenticated %}
                     <li> Logado com {{ user.username }} </li>
