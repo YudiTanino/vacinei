@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Vacinas Aplicadas</h2>
+
+<div id="agendamentos-list">
+    
+    {% for vacinei in object_list %}
+    {% if vacinei.aplicador_id.usuario_id == request.user %} 
+    <div id="agendamento">
+        {{ vacinei }}
+    </div>
+    {% endif %}
+    {% endfor %}
+</div>
+
+{% endblock content %}

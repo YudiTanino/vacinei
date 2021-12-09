@@ -5,12 +5,12 @@ Completar cadastro
 {% endblock title %}
 
 {% block content %}
-<h2>Completar Cadastro</h2>
+<h2>Completar Cadastro - Aplicador</h2>
 
 <form method="post">
     {% csrf_token %}
     {{ form.as_p }}
-    <button type="submit">Criar</button>
+    <button class="btn create">Criar</button>
 </form>
 
 {% endblock content %}

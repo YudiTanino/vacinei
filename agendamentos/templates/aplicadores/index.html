@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1> Aplicador {{ request.user.aplicador }} </h1>
+
+<h1>Ver agendamentos</h1>
+<button class="btn create"><a href="{% url 'agendamentos:vacinas_agendadas' %}">Ver agendamentos</a></button>
+
+<h1>Ver vacinas aplicadas</h1>
+<button class="btn create"><a href="{% url 'agendamentos:list_aplicador_vacinei' %}">Ver vacinas</a></button>
+
+{% endblock content %}

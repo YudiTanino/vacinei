@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<main>
+<section id='welcome'>
+
+    <h1>Vacinei - Aplicador</h1>
+
+    {% if request.user.is_authenticated %}
+    <div class="home-menu">
+        <ul>
+            <button class="btn login"><a href="{% url 'agendamentos:list_aplicador' %}">Ir para a página de agendamentos</a></li></button>
+        </ul>
+    </div>
+    {% else %}
+    <div class="home-menu">
+        <ul>
+            <button class="btn login"><a href="{% url 'login' %}">Fazer Login</a></li></button>
+            <button class="btn cadastro"><a href="{% url 'accounts:signup_aplicador' %}">Cadastro</a></li></button>
+        </ul>
+    </div>
+    {% endif %}
+
+</section>
+
+<br>
+<hr>
+
+<section>
+    <h1>Vacinei!</h1>
+    Ao todo já somam 100000 brasileiros vacinados com nossa plataforma, totalizando 350000 vacinas aplicadas. Venha fazer parte e torne-se imune também! Vacinei, a saúde sempre em primeiro lugar.
+</section>
+
+</main>
+{% endblock content %}

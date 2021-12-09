@@ -15,6 +15,12 @@ def is_paciente(user):
 def is_pre_paciente(user):
     return user.groups.filter(name='pre_paciente').exists()
 
+def is_aplicador(user):
+    return user.groups.filter(name='aplicador').exists()
+
+def is_pre_or_aplicador(user):
+    return user.groups.filter(name='aplicador').exists() or user.groups.filter(name='pre_aplicador').exists()
+
 @login_required
 @user_passes_test(is_paciente, login_url='../accounts/update_paciente')
 def index_agenda(request):
@@ -52,9 +58,7 @@ def AgendamentoCreateView(request):
         if form.is_valid():
             dia = form.cleaned_data['dia']
             #timeslot = form.cleaned_data['timeslot']
-            print(request.user.id)
             paciente = Paciente(usuario_id=request.user)
-            print(paciente)
             vacina = form.cleaned_data['vacinas_id']
             pvi = form.cleaned_data['postos_de_vacinacao_id']
             agenda = Agendamento(dia=dia, paciente_id=paciente, vacinas_id=vacina, postos_de_vacinacao_id=pvi)
@@ -65,15 +69,6 @@ def AgendamentoCreateView(request):
 
     args['form'] = form
     return render(request, 'agendamentos/create.html', args)
-
-class VacineiCreateView(generic.CreateView):
-    model = Vacinei
-    template_name = 'agendamentos/vacinei_create.html'
-    fields = ['agendamento_id', 'aplicador_id']
-    
-    def get_success_url(self):
-        return reverse('agendamentos:index_agenda',)
-
 
 class AgendamentoListView(generic.ListView):
     model = Agendamento
@@ -92,3 +87,74 @@ class VacineiListView(generic.ListView):
     model = Vacinei
     template_name = 'vacinei_list.html'
 
+@login_required
+@user_passes_test(is_pre_or_aplicador)
+def homepage_aplicador(request):
+    context = {}
+    return render(request, 'aplicadores/homepage.html', context)
+
+
+@login_required
+@user_passes_test(is_aplicador, login_url='../../accounts/update_aplicador')
+def list_aplicador(request):
+    context = {}    
+    return render(request, 'aplicadores/index.html', context)
+
+
+class AplicadorListView(generic.ListView):
+    model = Agendamento
+    template_name = 'aplicadores/list.html'
+
+
+class AplicadorDeleteView(generic.DeleteView):
+    model = Agendamento
+    template_name = 'aplicadores/delete.html'
+
+    def get_success_url(self):
+        return reverse('agendamentos:vacinas_agendadas')
+
+
+class AplicadorVacineiListView(generic.ListView):
+    model = Vacinei
+    template_name = 'aplicadores/vacinei_list.html'
+
+
+class VacineiCreateView(generic.CreateView):
+    model = Vacinei
+    template_name = 'aplicadores/vacinei_create.html'
+    fields = ['agendamento_id', 'aplicador_id']
+    
+    def get_success_url(self):
+        return reverse('agendamentos:vacinas_agendadas',)
+
+
+def VacineiCreateView3(request, pk):
+    
+    context = {}
+    if request.method == 'POST':
+        aplicador = get_object_or_404(Aplicador, usuario_id=request.user.id)
+        agendamento = get_object_or_404(Agendamento, id=pk)
+        vacinei = Vacinei(agendamento_id=agendamento, aplicador_id = aplicador)
+        vacinei.save()
+        agendamento.visivel = False
+        agendamento.save()
+        return HttpResponseRedirect(reverse('agendamentos:vacinas_agendadas'))
+
+    return render(request, 'aplicadores/vacinei_create.html', context)
+
+
+    # if request.method == 'POST':
+    #     form = VacineiForm(request.POST, instance=request.user)
+    #     if form.is_valid():
+    #         aplicador = Aplicador(usuario_id=request.user)
+    #         agendamento
+            
+    #         vacinei = Vacinei(agendamento_id = agendamento, aplicador_id = aplicador)
+    #         #agenda = Agendamento(dia=dia, paciente_id=paciente, vacinas_id=vacina, postos_de_vacinacao_id=pvi)
+    #         #agenda.save()
+    #         return HttpResponseRedirect(reverse('agendamentos:select_timeslot_agenda', args=(agenda.id,) ))
+    # else:
+    #     form = AgendamentoForm()
+
+    # args['form'] = form
+    # return render(request, 'agendamentos/create.html', args)
