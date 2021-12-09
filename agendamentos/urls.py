@@ -17,5 +17,6 @@ urlpatterns = [
     path('list_aplicador/', views.list_aplicador, name='list_aplicador'),
     path('vacinas_agendadas/', views.AplicadorListView.as_view(), name='vacinas_agendadas'),
     path('delete_aplicador/<int:pk>', views.AplicadorDeleteView.as_view(), name='delete_aplicador'),
-    path('confirmar_vacinacao/<int:pk>', views.VacineiCreateView.as_view(), name='create_vacinei'),
+    path('confirmar_vacinacao/<int:pk>', views.VacineiCreateView3, name='create_vacinei'),
+    path('aplicador_vacinei/list', views.AplicadorVacineiListView.as_view(), name='list_aplicador_vacinei'),
 ]
