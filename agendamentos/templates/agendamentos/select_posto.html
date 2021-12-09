@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Selecionar posto</h2>
+<form method="POST" action="{% url 'agendamentos:select_posto' pk%}">
+    {% csrf_token %}
+    <label for="posto">Postos: </label>
+    <select type="choices" name="posto">
+        {% for e in estoque %}
+        <option value="{{ e.postos_de_vacinacao_id.id }}">{{ e.postos_de_vacinacao_id.nome }}: {{ e.postos_de_vacinacao_id.endereco }}</option>
+        {% endfor %}
+    </select>
+    <br>
+    <button class="btn create" type="submit">Selecionar posto</button>
+</form>
+
+{% endblock content %}

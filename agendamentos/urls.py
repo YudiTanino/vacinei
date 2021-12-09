@@ -6,6 +6,7 @@ app_name = 'agendamentos'
 urlpatterns = [
     path('', views.index_agenda, name='index_agenda'),
     path('create/', views.AgendamentoCreateView, name='create_agenda'),
+    path('select_posto/<int:pk>', views.AgendamentoSelectPosto, name='select_posto'),
     path('select_timeslot/<int:pk>', views.AgendamentoSelectTimeslotView, name='select_timeslot_agenda'),
     #path('create/', views.AgendamentoCreateView.as_view(), name='create_agenda'),
     

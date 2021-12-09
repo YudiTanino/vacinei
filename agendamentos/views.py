@@ -50,6 +50,26 @@ def AgendamentoSelectTimeslotView(request, pk):
     return render(request, 'agendamentos/select_timeslot.html', context={'pk': pk, 'horarios': timeslot})
 
 
+def AgendamentoSelectPosto(request, pk):
+
+    agendamento = get_object_or_404(Agendamento, id=pk)
+    estoque = Estoque.objects.filter(
+        vacinas_id = agendamento.vacinas_id,
+        quantidade__gt = 0,
+    )
+
+    if request.method == 'POST':
+        posto = request.POST['posto']
+        agendamento.postos_de_vacinacao_id = get_object_or_404(PostosDeVacinacao, id=int(posto))
+        agendamento.save()
+        estoque = get_object_or_404(Estoque, postos_de_vacinacao_id = int(posto), vacinas_id=agendamento.vacinas_id)
+        estoque.quantidade -= 1
+        estoque.save()
+
+        return HttpResponseRedirect(reverse('agendamentos:select_timeslot_agenda', args=(agendamento.id,)))
+
+    return render(request, 'agendamentos/select_posto.html', context={'pk': pk, 'estoque': estoque})
+
 def AgendamentoCreateView(request):
     args = {}
 
@@ -60,10 +80,10 @@ def AgendamentoCreateView(request):
             #timeslot = form.cleaned_data['timeslot']
             paciente = Paciente(usuario_id=request.user)
             vacina = form.cleaned_data['vacinas_id']
-            pvi = form.cleaned_data['postos_de_vacinacao_id']
-            agenda = Agendamento(dia=dia, paciente_id=paciente, vacinas_id=vacina, postos_de_vacinacao_id=pvi)
+            #pvi = form.cleaned_data['postos_de_vacinacao_id']
+            agenda = Agendamento(dia=dia, paciente_id=paciente, vacinas_id=vacina)
             agenda.save()
-            return HttpResponseRedirect(reverse('agendamentos:select_timeslot_agenda', args=(agenda.id,) ))
+            return HttpResponseRedirect(reverse('agendamentos:select_posto', args=(agenda.id,) ))
     else:
         form = AgendamentoForm()
 
@@ -80,6 +100,16 @@ class AgendamentoDeleteView(generic.DeleteView):
     template_name = 'agendamentos/delete.html'
 
     def get_success_url(self):
+        
+        #evil hack
+        agendamento = get_object_or_404(Agendamento, id=self.kwargs.get('pk'))
+        vacina = agendamento.vacinas_id
+        posto = agendamento.postos_de_vacinacao_id
+        estoque = get_object_or_404(Estoque, postos_de_vacinacao_id = posto, vacinas_id=agendamento.vacinas_id)
+        estoque.quantidade += 1
+        print(estoque)
+        estoque.save()
+
         return reverse('agendamentos:list_agenda')
 
 

@@ -40,6 +40,7 @@ class Agendamento(models.Model):
     postos_de_vacinacao_id = models.ForeignKey(
         'PostosDeVacinacao',
         on_delete=models.CASCADE,
+        null = True,
     )
 
     def __str__(self):

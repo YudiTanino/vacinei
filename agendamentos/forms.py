@@ -7,12 +7,10 @@ class AgendamentoForm(ModelForm):
         fields = [
             'dia',
             'vacinas_id',
-            'postos_de_vacinacao_id'
         ]
         labels = {
             'dia': 'Data',
             'vacinas_id': 'Vacina',
-            'postos_de_vacinacao_id': 'Posto de Vacinação',
         }
         widgets = {
             'dia': widgets.DateInput(
