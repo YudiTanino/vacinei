@@ -2,15 +2,19 @@
 
 {% block content %}
 
-<h1> Aplicador {{ request.user.aplicador }} </h1>
+<h2> Aplicador {{ request.user.aplicador }} </h2>
+<h2> {{ request.user.aplicador.postos_de_vacinacao_id }} </h2>
 
 <h1>Ver agendamentos</h1>
 <button class="btn create"><a href="{% url 'agendamentos:vacinas_agendadas' %}">Ver agendamentos</a></button>
+<hr>
 
 <h1>Ver vacinas aplicadas</h1>
 <button class="btn create"><a href="{% url 'agendamentos:list_aplicador_vacinei' %}">Ver vacinas</a></button>
+<hr>
 
 <h1>Ver vacinas disponíveis</h1>
 <button class="btn create"><a href="{% url 'agendamentos:list_estoque' %}">Ver estoque</a></button>
+<hr>
 
 {% endblock content %}

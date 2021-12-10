@@ -17,8 +17,10 @@
                 <pre><p><strong>Horário</strong>:  {{ agendamento.get_timeslot_display }}</p></pre>
                 <pre><p><strong>Local</strong>:    {{ agendamento.postos_de_vacinacao_id }}</p></pre>
                 <pre><p>          {{ agendamento.postos_de_vacinacao_id.endereco }}</p></pre>
-                <button class="btn delete"><a href="{% url 'agendamentos:delete_aplicador' agendamento.id %}">Cancelar agendamento</a></button>
-                <button class="btn delete"><a href="{% url 'agendamentos:create_vacinei' agendamento.id %}">Confirmar aplicação</a></button>
+                <div class="aplicador-agendamentos">
+                    <button class="btn delete"><a href="{% url 'agendamentos:delete_aplicador' agendamento.id %}">Cancelar agendamento</a></button><br>
+                    <button class="btn delete"><a href="{% url 'agendamentos:create_vacinei' agendamento.id %}">Confirmar aplicação</a></button>
+                </div>
                 
             </div>
             {% endif %}

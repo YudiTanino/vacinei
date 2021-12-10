@@ -32,6 +32,7 @@
 body,
 html {
   width: 100%;
+  min-height: 100vh;
   font-size: 14px;
   color: var(--text-color);
   font-weight: normal;
@@ -41,94 +42,94 @@ html {
 }
 
 body {
-  height: 100vh;
+  min-height: 100vh;
   display: flex;
   flex-direction: column;
 }
 
   
-  header {
-      display: flex;
-      justify-content: space-between;
-      width: 100%;
-      align-items: center;
-      background-color: var(--header-footer-color); /* cor de fundo do header */
-    }
-  
-  header img {
+header {
     display: flex;
-    max-height:40mm;
-    padding: 5mm;
-    width: auto;
-    height: auto;
-  }
-  
-  header h1 {
-    color:#F2F2F2; /* cor do titulo */
-    font-size: 35pt;
-  }
-  
-  header a {
-    text-decoration: none;
-    font-weight: bold;
-    color: #F2F2F2;
-  }
-  
-  header a:active{
-    color: #F2F2F2;
-    /* muda a cor do texto ao ser clicado */
-  }
-  
-  header nav li {
-    display: inline-block;
-    color: #182628;
-  }
-  
-  main {
-    height: 100%;
-    width: 90%;
-    margin: 10px auto;
-    color: #182628;
-  }
-  
-  main img {
+    justify-content: space-between;
     width: 100%;
-  }
-  
-  section {
-    width: 100%;
-    margin: 0 auto;
-    padding: 0 auto;
-  }
-
-  a, a:focus, a:active {
-    text-decoration: none;
-    color: inherit;
-  }
-  
-  footer {
-    display: flex;
-    justify-content: center;
-    width: 100%;
-    margin: 0 auto;
     align-items: center;
     background-color: var(--header-footer-color); /* cor de fundo do header */
-    color: #F2F2F2;
   }
-  
-  .btn {
-    border: none;
-    color: #F2F2F2;
-    background-color: #182628;
-    padding: 14px 22.6524758418px;
-    font-size: 16px;
-    cursor: pointer;
-    display: inline-block;
-    transition-duration: 0.4s;
-  }
-  
-  .btn:hover {background: #65CCB8;}
-  
+
+header img {
+  display: flex;
+  max-height:40mm;
+  padding: 5mm;
+  width: auto;
+  height: auto;
+}
+
+header h1 {
+  color:#F2F2F2; /* cor do titulo */
+  font-size: 35pt;
+}
+
+header a {
+  text-decoration: none;
+  font-weight: bold;
+  color: #F2F2F2;
+}
+
+header a:active{
+  color: #F2F2F2;
+  /* muda a cor do texto ao ser clicado */
+}
+
+header nav li {
+  display: inline-block;
+  color: #182628;
+}
+
+main {
+  min-height: 75.4vh;
+  width: 90%;
+  margin: 10px auto;
+  color: #182628;
+}
+
+main img {
+  width: 100%;
+}
+
+section {
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 auto;
+}
+a, a:focus, a:active {
+  text-decoration: none;
+  color: inherit;
+}
+
+footer {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
+  align-items: center;
+  background-color: var(--header-footer-color); /* cor de fundo do header */
+  color: #F2F2F2;
+  bottom: 0;
+}
+
+.btn {
+  border: none;
+  color: #F2F2F2;
+  background-color: #182628;
+  padding: 14px 22.6524758418px;
+  font-size: 16px;
+  cursor: pointer;
+  display: inline-block;
+  transition-duration: 0.4s;
+}
+
+.btn:hover {background: #65CCB8;}
+
 .category {
   background-color: #57BA98;
   padding: 5px;
@@ -313,10 +314,12 @@ body {
 #agendamentos-list {
   display: flex;
   flex-direction: row;
+  flex-wrap: wrap;
+  margin-bottom: 3%;
 }
 
 #agendamento {
-  width: 16%;
+  min-width: 16%;
   margin: 0px 5px 20px 15px;
   padding: 2px 30px;
   border: 2px solid black;
@@ -326,7 +329,13 @@ body {
 .delete {
   margin-bottom: 15px;
 }
-  
+
+.logged-as {
+  color: #F2F2F2;
+  font-size: 25px;
+  font-weight: lighter;
+}
+
   @media only screen and (max-width: 1300px) {
     header {
       display: flex;

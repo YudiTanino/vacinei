@@ -3,12 +3,12 @@
 {% block content %}
 <h1>Confirmar vacinação</h1>
 
-<p>Deseja confirmar a seguinte vacinação:<br>{{ agendamento }}</p>
+<p>Deseja confirmar a seguinte vacinação: ({{ agendamento.vacinas_id }} em {{ agendamento.dia|date:"d/m/Y" }} às {{ agendamento.get_timeslot_display }})</p>
 
 <button class="btn create"><a href="{% url 'agendamentos:vacinas_agendadas' %}">Retornar a agendamentos</a></button>
 <form method="post">
     {% csrf_token %}
-    <button class="btn delete" type="submit">Confirmar agendamento</button>
+    <button class="btn delete" type="submit">Confirmar aplicação</button>
 </form>
 
 {% endblock content %}

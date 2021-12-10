@@ -7,7 +7,8 @@
     {% for estoque in object_list %}
         {% if estoque.postos_de_vacinacao_id == request.user.aplicador.postos_de_vacinacao_id %} 
         <div id="agendamento">
-            {{ estoque.vacinas_id }}: {{ estoque.quantidade }} doses
+            <pre><p><strong>Nome</strong>: {{ estoque.vacinas_id }}</p></pre>
+            <pre><p><strong>Doses disponíveis</strong>: {{ estoque.quantidade }}</p></pre>
         </div>
         {% endif %}
     {% endfor %}

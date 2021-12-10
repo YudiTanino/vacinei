@@ -2,7 +2,7 @@
 
 {% block content %}
 
-<h1> Paciente {{ request.user.paciente }} </h1>
+<h2> Paciente: {{ request.user.paciente }} </h2>
 
 <h1>Todas as vacinas</h1>
 <button class="btn create"><a href="{% url 'agendamentos:create_agenda' %}">Fazer um agendamento</a></button>

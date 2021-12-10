@@ -94,6 +94,11 @@ class AgendamentoListView(generic.ListView):
     model = Agendamento
     template_name = 'agendamentos/list.html'
 
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['object_list'] = context['object_list'].order_by('dia', 'timeslot')
+        return context
+
 
 class AgendamentoDeleteView(generic.DeleteView):
     model = Agendamento
@@ -117,6 +122,11 @@ class VacineiListView(generic.ListView):
     model = Vacinei
     template_name = 'vacinei_list.html'
 
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['object_list'] = context['object_list'].order_by('agendamento_id__dia', 'agendamento_id__timeslot')
+        return context
+
 @login_required
 @user_passes_test(is_pre_or_aplicador)
 def homepage_aplicador(request):
@@ -135,6 +145,10 @@ class AplicadorListView(generic.ListView):
     model = Agendamento
     template_name = 'aplicadores/list.html'
 
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['object_list'] = context['object_list'].order_by('dia', 'timeslot')
+        return context
 
 class AplicadorDeleteView(generic.DeleteView):
     model = Agendamento
@@ -158,6 +172,10 @@ class AplicadorVacineiListView(generic.ListView):
     model = Vacinei
     template_name = 'aplicadores/vacinei_list.html'
 
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['object_list'] = context['object_list'].order_by('agendamento_id__dia', 'agendamento_id__timeslot')
+        return context
 
 class EstoqueListView(generic.ListView):
     model = Estoque

@@ -8,7 +8,11 @@
     {% for vacinei in object_list %}
     {% if vacinei.aplicador_id.usuario_id == request.user %} 
     <div id="agendamento">
-        {{ vacinei }}
+        <pre><p><strong>Vacina</strong>:    {{ vacinei.agendamento_id.vacinas_id }}</p></pre>
+        <pre><p><strong>Paciente</strong>:  {{ vacinei.agendamento_id.paciente_id.nome }}</p></pre>
+        <pre><p><strong>CPF</strong>:       {{ vacinei.agendamento_id.paciente_id.cpf }}</p></pre>
+        <pre><p><strong>Posto</strong>:     {{ vacinei.agendamento_id.postos_de_vacinacao_id }}</p></pre>
+        <pre><p><strong>Data</strong>:      {{ vacinei.agendamento_id.dia|date:"d/m/Y" }}</p></pre>
     </div>
     {% endif %}
     {% endfor %}
