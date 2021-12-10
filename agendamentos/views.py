@@ -205,6 +205,10 @@ def VacineiCreateView3(request, pk):
 
     return render(request, 'aplicadores/vacinei_create.html', context={'agendamento':agendamento})
 
+class VacinaListView(generic.ListView):
+    model = Vacinas
+    template_name = 'agendamentos/vacina_list.html'
+
 
     # if request.method == 'POST':
     #     form = VacineiForm(request.POST, instance=request.user)

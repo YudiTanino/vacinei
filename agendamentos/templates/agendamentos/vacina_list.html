@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Vacinas</h2>
+
+<div id="agendamentos-list">
+    {% for vacina in object_list %}
+        <div id="agendamento">
+            <pre><p><strong>Nome</strong>:  {{ vacina.nome }}</p></pre>
+            <pre><p><strong>Doses</strong>: {{ vacina.numero_de_doses }}</p></pre>
+            <pre><p><strong>Intervalo entre as doses</strong>:   {{ vacina.intervalo_doses }} dias</p></pre>
+            <pre><p><strong>Bula</strong>:  {{ vacina.bula }}</p></pre>
+        </div>
+    {% endfor %}
+</div>
+
+{% endblock content %}
