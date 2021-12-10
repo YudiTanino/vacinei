@@ -159,6 +159,11 @@ class AplicadorVacineiListView(generic.ListView):
     template_name = 'aplicadores/vacinei_list.html'
 
 
+class EstoqueListView(generic.ListView):
+    model = Estoque
+    template_name = 'aplicadores/estoque_list.html'
+
+
 class VacineiCreateView(generic.CreateView):
     model = Vacinei
     template_name = 'aplicadores/vacinei_create.html'

@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Vacinas Disponíveis</h2>
+
+<div id="agendamentos-list">
+    {% for estoque in object_list %}
+        {% if estoque.postos_de_vacinacao_id == request.user.aplicador.postos_de_vacinacao_id %} 
+        <div id="agendamento">
+            {{ estoque.vacinas_id }}: {{ estoque.quantidade }} doses
+        </div>
+        {% endif %}
+    {% endfor %}
+</div>
+
+{% endblock content %}
