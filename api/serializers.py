@@ -4,7 +4,7 @@ from agendamentos.models import *
 class PacienteSerializer(serializers.ModelSerializer):
     class Meta:
         model = Paciente
-        fields = [
+        fields = ['id',
             'usuario_id',
             'nome',
             'data_de_nascimento',
@@ -15,7 +15,7 @@ class PacienteSerializer(serializers.ModelSerializer):
 class AgendamentoSerializer(serializers.ModelSerializer):
     class Meta:
         model = Agendamento
-        fields = [
+        fields = ['id',
             'dia',
             'timeslot',
             'paciente_id',
@@ -26,7 +26,7 @@ class AgendamentoSerializer(serializers.ModelSerializer):
 class VacinasSerializer(serializers.ModelSerializer):
     class Meta:
         model = Vacinas
-        fields = [
+        fields = ['id',
             'nome',
             'numero_de_doses',
             'bula',
@@ -36,7 +36,7 @@ class VacinasSerializer(serializers.ModelSerializer):
 class EstoqueSerializer(serializers.ModelSerializer):
     class Meta:
         model = Estoque
-        fields = [
+        fields = ['id',
             'quantidade',
             'vacinas_id',
             'postos_de_vacinacao_id',
@@ -45,7 +45,7 @@ class EstoqueSerializer(serializers.ModelSerializer):
 class PostosDeVacinacaoSerializer(serializers.ModelSerializer):
     class Meta:
         model = PostosDeVacinacao
-        fields = [
+        fields = ['id',
             'nome',
             'endereco',
             ]
@@ -53,7 +53,7 @@ class PostosDeVacinacaoSerializer(serializers.ModelSerializer):
 class VacineiSerializer(serializers.ModelSerializer):
     class Meta:
         model = Vacinei
-        fields = [
+        fields = ['id',
             'agendamento_id',
             'aplicador_id',
             ]
@@ -61,7 +61,7 @@ class VacineiSerializer(serializers.ModelSerializer):
 class AplicadorSerializer(serializers.ModelSerializer):
     class Meta:
         model = Aplicador
-        fields = [
+        fields = ['id',
             'usuario_id',
             'nome',
             'data_de_nascimento',
