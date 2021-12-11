@@ -1,7 +1,7 @@
 {% extends 'base.html' %}
 
 {% block content %}
-<h2>Inserir Agendamento</h2>
+<h1>Inserir Agendamento</h1>
 <form method="POST" action="{% url 'agendamentos:create_agenda' %}">
     {% csrf_token %}
     {{ form.as_p }}

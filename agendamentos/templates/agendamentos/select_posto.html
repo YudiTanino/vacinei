@@ -1,7 +1,7 @@
 {% extends 'base.html' %}
 
 {% block content %}
-<h2>Selecionar posto</h2>
+<h1>Selecionar posto</h1>
 <form method="POST" action="{% url 'agendamentos:select_posto' pk%}">
     {% csrf_token %}
     <label for="posto">Postos: </label>
