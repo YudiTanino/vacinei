@@ -62,7 +62,7 @@ MIDDLEWARE = [
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:3000",
     "http://127.0.0.1:3000",
-    "https://priceless-bose-4e51a6.netlify.app/",
+    "https://priceless-bose-4e51a6.netlify.app",
 ]
 
 CORS_ALLOWED_ORIGIN_REGEXES = [
