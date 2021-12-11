@@ -7,7 +7,7 @@ class Paciente(models.Model):
     SEXO_CHOICES = (
             ("F", "Feminino"),
             ("M", "Masculino"),
-            ("N", "Nenhuma das opções")
+            ("N", "Outro")
         )
 
     usuario_id = models.OneToOneField(
