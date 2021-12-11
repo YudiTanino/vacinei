@@ -4,7 +4,7 @@
 <section id='welcome'>
 
     <h1>Bem vindo ao Vacinei!</h1>
-    Aqui voce poderá agendar o seu horário de vacinação. Consulte os postos e vacinas disponíveis, ou faça login para realizar o seu agendamento.
+    Aqui você poderá agendar o seu horário de vacinação. Consulte os postos e vacinas disponíveis, ou faça login para realizar o seu agendamento.
 
     {% if request.user.is_authenticated %}
     <div class="home-menu">
@@ -25,6 +25,20 @@
 
 <br>
 <hr>
+
+<section>
+    {% if request.user.is_superuser %}
+    <h1>Acesso ao Dashboard</h1>
+    {{ request.user }}, visualize estatísticas sobre o Vacinei:
+    <div class="home-menu">
+        <ul>
+            <button class="btn login"><a href="https://priceless-bose-4e51a6.netlify.app/">Dashboard</a></li></button>
+        </ul>
+    </div>
+    <br>
+    <hr>
+    {% endif %}
+</section>
 
 <section>
     <h1>Vacinei!</h1>
