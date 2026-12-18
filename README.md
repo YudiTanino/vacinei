@@ -1,22 +1,51 @@
 # Vacinei
 
-Trabalho desenvolvido para a disciplina PMR3304 - Sistemas de Informação, no ano de 2021
+A web application for vaccination scheduling and management, developed as a team project for the Information Systems course (PMR3304) at the University of São Paulo in 2021.
 
-### Grupo N
+## Features
 
-Ariel Lima Dallari Guerreiro, ***REMOVED***
+- Patient and healthcare worker registration.
+- Vaccination appointment scheduling and cancellation.
+- Vaccination center and time slot selection.
+- Vaccine inventory management.
+- Vaccination history and confirmation.
+- REST API for accessing application data.
 
-Bruno Abdulklech Sorban, ***REMOVED***
+## Technologies
 
-Daniel Pascotto Costa, ***REMOVED***
+- Python
+- Django
+- Django REST Framework
+- SQLite
+- HTML and CSS
 
-Rafael Yudi Tanino, ***REMOVED***
+## Project Structure
 
-## Hospedagem do site
+| Directory | Description |
+|---|---|
+| `accounts/` | User registration and authentication |
+| `agendamentos/` | Appointments, vaccination records and inventory management |
+| `api/` | REST API endpoints and serializers |
+| `homepage/` | Homepage and informational pages |
+| `vacinei/` | Django project configuration |
 
-Site:
-[https://site-vacinei.herokuapp.com](https://site-vacinei.herokuapp.com)
+## Project Status
 
+This repository preserves an academic project originally developed in 2021. The original deployment is no longer maintained, and compatibility with current Python and Django versions has not been verified.
 
-Dashboard com React:
-[https://priceless-bose-4e51a6.netlify.app/](https://priceless-bose-4e51a6.netlify.app/)
+The application is intended for educational purposes only and should not be used with real patient data.
+
+## My Contributions
+
+- Implemented REST API endpoints using Django REST Framework and configured CORS.
+- Developed appointment forms and views for listing and cancelling appointments.
+- Implemented time slot availability by excluding booked time slots.
+- Developed views for listing vaccination records.
+- Contributed to frontend templates and vaccine information management.
+
+## Contributors
+
+- Ariel Lima Dallari Guerreiro
+- Bruno Abdulklech Sorban
+- Daniel Pascotto Costa
+- Rafael Yudi Tanino
