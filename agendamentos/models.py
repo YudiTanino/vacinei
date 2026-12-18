@@ -91,7 +91,7 @@ class Vacinei(models.Model):
     )
 
     def __str__(self):
-        return f'Vacinei {self.id}: {self.agendamento_id.paciente_id.nome} virou crocodilo por {self.aplicador_id.nome}\n'
+        return f'Vacinei {self.id}: {self.agendamento_id.paciente_id.nome} vacinado(a) por {self.aplicador_id.nome}'
 
 
 class Aplicador(models.Model):

@@ -106,13 +106,12 @@ class AgendamentoDeleteView(generic.DeleteView):
 
     def get_success_url(self):
         
-        #evil hack
+        # Restore the reserved vaccine dose to stock.
         agendamento = get_object_or_404(Agendamento, id=self.kwargs.get('pk'))
         vacina = agendamento.vacinas_id
         posto = agendamento.postos_de_vacinacao_id
         estoque = get_object_or_404(Estoque, postos_de_vacinacao_id = posto, vacinas_id=agendamento.vacinas_id)
         estoque.quantidade += 1
-        print(estoque)
         estoque.save()
 
         return reverse('agendamentos:list_agenda')
@@ -208,20 +207,3 @@ def VacineiCreateView3(request, pk):
 class VacinaListView(generic.ListView):
     model = Vacinas
     template_name = 'agendamentos/vacina_list.html'
-
-
-    # if request.method == 'POST':
-    #     form = VacineiForm(request.POST, instance=request.user)
-    #     if form.is_valid():
-    #         aplicador = Aplicador(usuario_id=request.user)
-    #         agendamento
-            
-    #         vacinei = Vacinei(agendamento_id = agendamento, aplicador_id = aplicador)
-    #         #agenda = Agendamento(dia=dia, paciente_id=paciente, vacinas_id=vacina, postos_de_vacinacao_id=pvi)
-    #         #agenda.save()
-    #         return HttpResponseRedirect(reverse('agendamentos:select_timeslot_agenda', args=(agenda.id,) ))
-    # else:
-    #     form = AgendamentoForm()
-
-    # args['form'] = form
-    # return render(request, 'agendamentos/create.html', args)

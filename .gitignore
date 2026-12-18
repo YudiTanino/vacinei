@@ -1,2 +1,14 @@
-db.sqlite3
-__pycache__
+# Python
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+.venv/
+venv/
+
+# Database
+*.sqlite3
+
+# Environment variables
+.env
+.env.*
